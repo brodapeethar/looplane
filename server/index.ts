@@ -39,7 +39,7 @@ http.on('request', async (req, res) => {
     if (production)
       res.setHeader(
         'Content-Security-Policy',
-        "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
+        "default-src 'self'; connect-src 'self' https://friendbot.stellar.org https://horizon-testnet.stellar.org https://soroban-testnet.stellar.org; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'",
       )
     serve(req, res)
     return

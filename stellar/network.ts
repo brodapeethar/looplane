@@ -1,4 +1,4 @@
-import { setTimeout as sleep } from 'node:timers/promises'
+import { hex } from '../shared/session.ts'
 import { Keypair, TransactionBuilder, rpc, type Transaction } from '@stellar/stellar-sdk'
 
 // Testnet is intentional. Never accept a passphrase, endpoint, or secret from the client.
@@ -24,7 +24,7 @@ export async function transaction(sponsor: Keypair) {
 export async function submit(tx: Transaction, sponsor: Keypair) {
   if (tx.networkPassphrase !== network) throw new Error('Mainnet signing disabled.')
   tx.sign(sponsor)
-  const hash = Buffer.from(tx.hash()).toString('hex')
+  const hash = hex(tx.hash())
   const sent = await server.sendTransaction(tx).catch(() => null)
   if (sent?.status === 'ERROR' || sent?.status === 'TRY_AGAIN_LATER') {
     throw new Error(`Testnet rejected ${hash} (${sent.errorResult?.result.type ?? sent.status}).`)
@@ -32,7 +32,7 @@ export async function submit(tx: Transaction, sponsor: Keypair) {
 
   const until = Date.now() + 45_000
   while (Date.now() < until) {
-    await sleep(1200)
+    await new Promise((resolve) => setTimeout(resolve, 1200))
     const result = await server.getTransaction(hash).catch(() => null)
     if (result?.status === rpc.Api.GetTransactionStatus.SUCCESS) return result
     if (result?.status === rpc.Api.GetTransactionStatus.FAILED) {

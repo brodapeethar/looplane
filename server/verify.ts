@@ -5,7 +5,8 @@ import {
   TransactionBuilder,
   scValToNative,
   type xdr,
-} from '@stellar/stellar-sdk'
+} from '@stellar/stellar-sdk/base'
+import { hex } from '../shared/session.ts'
 import type { SettlementInput } from '../stellar/plan.js'
 
 function sameInvoice(row: xdr.ScVal, expected: SettlementInput['invoices'][number]) {
@@ -29,7 +30,7 @@ function sameInvoice(row: xdr.ScVal, expected: SettlementInput['invoices'][numbe
     debtor.u32 === expected.debtor &&
     id.type === 'scvBytes' &&
     id.bytes.value.length === 32 &&
-    Buffer.from(id.bytes.value).toString('hex') === expected.id
+    hex(id.bytes.value) === expected.id
   )
 }
 
@@ -75,7 +76,7 @@ export async function verify(
     throw new Error('Invalid Horizon ledger metadata.')
 
   const tx = TransactionBuilder.fromXDR(record.envelope_xdr, Networks.TESTNET)
-  if (!(tx instanceof Transaction) || Buffer.from(tx.hash()).toString('hex') !== hash) {
+  if (!(tx instanceof Transaction) || hex(tx.hash()) !== hash) {
     throw new Error('Testnet envelope does not match the receipt hash.')
   }
   const op = tx.operations[0]

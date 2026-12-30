@@ -1,13 +1,12 @@
 import { verifyResponse } from '../stellar/remote.ts'
-import { randomBytes } from 'node:crypto'
-import { StrKey } from '@stellar/stellar-sdk'
+import { StrKey } from '@stellar/stellar-sdk/base'
 import { plan, validate, type Invoice } from '../shared/batch.ts'
-import { payload, type RequestToSign, type Session } from '../shared/session.ts'
+import { hex, payload, type RequestToSign, type Session } from '../shared/session.ts'
 import { settle } from '../stellar/settle.ts'
 import { contractId } from '../stellar/deployment.json' with { type: 'json' }
 import { verify } from './verify.ts'
 
-const token = () => randomBytes(32).toString('hex')
+const token = () => hex(crypto.getRandomValues(new Uint8Array(32)))
 const lifetime = 10 * 60 * 1000
 
 // Each invitation is a single role's bearer capability. Invitation URLs use

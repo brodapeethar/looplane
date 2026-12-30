@@ -21,7 +21,14 @@ import { download } from './csv'
 import { CopyButton, Dialog, errorText, short } from './ui'
 import { Shop } from './Network'
 
+// A default Vite build is deployable as static files. The local development
+// server and the optional server build retain the original HTTP transport.
+const hosted = import.meta.env.PROD && import.meta.env.MODE !== 'server'
 export async function request<T = Session>(action: string, data: object): Promise<T> {
+  if (hosted) {
+    const { browserRequest } = await import('./staticTransport')
+    return (await browserRequest(action, data)) as T
+  }
   const res = await fetch('/api/' + action, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -109,7 +116,9 @@ export function Review({
         <WalletCards size={20} />
         <span>
           <b>Automatic demo</b>
-          <small>The server signs with a new temporary key for each business.</small>
+          <small>
+            {hosted ? 'This tab' : 'The local server'} signs with a new temporary key for each business.
+          </small>
         </span>
         <i />
       </button>
@@ -251,8 +260,9 @@ export function SessionView({
           )}
           {group && owner && (
             <p>
-              Open each invitation in a separate tab on this device. Each tab creates its own temporary
-              key. Keep the tabs open until every business signs.
+              Open each invitation in a new tab {hosted ? 'in this browser profile' : 'on this device'}.
+              Each tab creates its own temporary key. Keep every tab open until settlement finishes. Do
+              not refresh.
             </p>
           )}
           <div role="status" className="progress">

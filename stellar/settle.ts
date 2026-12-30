@@ -1,4 +1,4 @@
-import { createHash } from 'node:crypto'
+import { hex } from '../shared/session.ts'
 import { Keypair, Operation, rpc, scValToNative, xdr } from '@stellar/stellar-sdk'
 import { nativeToken, network, newSponsor, server, submit, transaction } from './network.js'
 import { balancesDue, clearOperation, signBatch, type SettlementInput } from './plan.js'
@@ -27,7 +27,7 @@ function startingBalance(net: bigint) {
 }
 
 /**
- * In group mode the server gets public keys and signed XDR only. For the one-click
+ * In group mode the coordinator gets public keys and signed XDR only. For the one-click
  * demo it generates disposable keys in memory for every participant.
  */
 export async function settle(
@@ -48,7 +48,8 @@ export async function settle(
   if (
     network !== deployment.network ||
     nativeToken !== deployment.token ||
-    createHash('sha256').update(wasm).digest('hex') !== deployment.wasmSha256
+    hex(new Uint8Array(await crypto.subtle.digest('SHA-256', new Uint8Array(wasm)))) !==
+      deployment.wasmSha256
   ) {
     throw new Error('Contract or testnet configuration mismatch.')
   }

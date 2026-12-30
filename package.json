@@ -11,10 +11,12 @@
     "demo": "npm ci --no-fund --no-audit && npm run dev",
     "deploy": "tsx stellar/deploy.ts",
     "example": "tsx stellar/example.ts",
-    "test:ui": "npm run build && playwright test",
+    "test:ui": "npm run build:server && playwright test",
     "format": "prettier --write src server shared tests stellar/*.ts e2e *.ts package.json tsconfig.json",
     "test:contract": "cd contract && cargo test --locked",
-    "verify": "tsx server/proof.ts"
+    "verify": "tsx server/proof.ts",
+    "build:server": "tsc --noEmit && vite build --mode server",
+    "test:static": "npm run build && STATIC_SITE=1 playwright test"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",

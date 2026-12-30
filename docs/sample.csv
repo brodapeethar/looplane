@@ -1,0 +1,8 @@
+id,from,to,amount
+INV-1041,Kora Foods,Rise Bakery,500
+INV-1042,Rise Bakery,Swift Haul,500
+INV-1043,Swift Haul,Palm Mart,500
+INV-1044,Palm Mart,Kora Foods,500
+INV-1045,Kora Foods,Swift Haul,200
+INV-1046,Kora Foods,Rise Bakery,100
+INV-1047,Palm Mart,Kora Foods,100

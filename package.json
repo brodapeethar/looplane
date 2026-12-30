@@ -1,0 +1,47 @@
+{
+  "name": "looplane",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "tsx server/index.ts",
+    "start": "tsx server/index.ts --production",
+    "build": "tsc --noEmit && vite build",
+    "test": "tsx --test tests/*.test.ts stellar/*.test.ts",
+    "demo": "npm ci --no-fund --no-audit && npm run dev",
+    "deploy": "tsx stellar/deploy.ts",
+    "example": "tsx stellar/example.ts",
+    "test:ui": "npm run build && playwright test",
+    "format": "prettier --write src server shared tests stellar/*.ts e2e *.ts package.json tsconfig.json",
+    "test:contract": "cd contract && cargo test --locked",
+    "verify": "tsx server/proof.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "lucide-react": "^1.97.0",
+    "papaparse": "^5.7.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sirv": "^3.0.2",
+    "tsx": "^4.23.18",
+    "vite": "^7.3.8"
+  },
+  "description": "Find and atomically settle whole invoices within a trading group's cash limits using Stellar Testnet.",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "@types/papaparse": "^5.5.3",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  }
+}

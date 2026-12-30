@@ -1,0 +1,82 @@
+{
+  "contractId": "CDC5UVK3YXUYRLYMFUXZF5N27233VCG5CHZJERH2KDO2HB4L6PLXPKQ7",
+  "hash": "482918a366b70ed967390ea8997044da9327cc4732a9cdec49af550faf469cfd",
+  "ledger": 6520808,
+  "addresses": [
+    "GBFEOFF2JY4KTMH5TFO2VL3MD4G5PISD5C55GTL7B6UZDUXLNYQXOFBC",
+    "GDAJTIBC72GVCDRVLZXUMKUIWXYSRIIX5BXD6S2SYCNEHKYAQIG4N7MR",
+    "GB3VN7PIG2MRFEA5EZPUPW63X3VAPQUOV2F3TGZVTAXCOTZCSYYN4PII",
+    "GAPMX5QDC32DCN3XLQT62T5O7BJYZEXARWG43ANSSV3MN2STH5O55ODT"
+  ],
+  "moved": "3000000000",
+  "deadline": 1798627997,
+  "fee": "271229",
+  "createdAt": 1798627702,
+  "sponsor": "GA7CZXJCRAGFSBISG5WD25R5BWBAU2IGQC3NCZMQF6NQFNM3ZMTQC5PF",
+  "setupHash": "2bde59979cf59f2f061cf33530171600a1724b0206dd7b4657c944be7f2fed90",
+  "before": [
+    "2020000000",
+    "20000000",
+    "20000000",
+    "1020000000"
+  ],
+  "after": [
+    "20000000",
+    "1020000000",
+    "2020000000",
+    "20000000"
+  ],
+  "signatures": 4,
+  "input": {
+    "parties": [
+      "Kora Foods",
+      "Rise Bakery",
+      "Swift Haul",
+      "Palm Mart"
+    ],
+    "invoices": [
+      {
+        "id": "bf7eb0eb385712d0c23fab3a0c9b79a81e823730aade81daf4ea6f1d8949e5f7",
+        "debtor": 0,
+        "creditor": 1,
+        "amount": "5000000000"
+      },
+      {
+        "id": "777f31aa43923ff881dde7942c7447d3b78a72aceb150ea671b4205ebf942f1b",
+        "debtor": 1,
+        "creditor": 2,
+        "amount": "5000000000"
+      },
+      {
+        "id": "9c0daae2f1c2a4aef9a66846efa52e4ab9f69e608317ad959b94ba93d9a52b12",
+        "debtor": 2,
+        "creditor": 3,
+        "amount": "5000000000"
+      },
+      {
+        "id": "b65311f3ce8451615a299a13714e81d825e79ae84bc3da79f8e47f5b324d1716",
+        "debtor": 3,
+        "creditor": 0,
+        "amount": "5000000000"
+      },
+      {
+        "id": "6d4701fc9a5a501c89143a2496017df2c3160111caca2f61fa373a5e9d75540d",
+        "debtor": 0,
+        "creditor": 2,
+        "amount": "2000000000"
+      },
+      {
+        "id": "f881b3aea540791da179ed6c21d4db6a09537ba1730e899cc44c7b30904d3726",
+        "debtor": 0,
+        "creditor": 1,
+        "amount": "1000000000"
+      },
+      {
+        "id": "b27a9afe84af1c47418c1ca554fe8419b76fc84941f98196f34f21f3e566ae1f",
+        "debtor": 3,
+        "creditor": 0,
+        "amount": "1000000000"
+      }
+    ]
+  }
+}
